@@ -6,6 +6,12 @@
     "description": "Slow, drawn-out Reese bass over an A minor bass line (Am, F, C, G) at 174 BPM, the usual drum and bass tempo."
   },
   {
+    "file": "purrone-neuro-reese-matrix.mp3",
+    "preset": "Neuro Reese Matrix",
+    "category": "DnB",
+    "description": "A cyberpunk bass line at 135 BPM in E Phrygian: short 16th notes with gaps, octave jumps and the dark flat second."
+  },
+  {
     "file": "purrone-acid-squelch-run.mp3",
     "preset": "Acid Squelch Run",
     "category": "Seq",
@@ -18,16 +24,10 @@
     "description": "A six bar A minor hook at 150 BPM on the Scream Lead sound: rising runs with slides, answering phrases, a leap to the peak, pitch scoops and vibrato on the long last note."
   },
   {
-    "file": "purrone-siren-arp.mp3",
-    "preset": "Siren Arp",
-    "category": "Arp",
-    "description": "Hold a chord and the built-in arpeggiator plays it with the Siren sound."
-  },
-  {
     "file": "purrone-neuro-rolling.mp3",
     "preset": "Neuro Rolling",
     "category": "DnB",
-    "description": "An eight bar D minor bass line at 174 BPM: a long note, an octave pop and a short run, repeated over D, B flat and C, with a rising ending."
+    "description": "A minimal, weighty neuro line in F minor at 174 BPM: a long root note, a short octave jump and a semitone approach, sitting between the kicks and repeated with small changes."
   },
   {
     "file": "purrone-deep-sub-dance.mp3",
