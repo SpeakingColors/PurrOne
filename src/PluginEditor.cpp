@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 #include "Presets.h"
+#include "ui/Wood.h"
 
 using namespace purrone::ui;
 namespace L = purrone::layout;
@@ -216,7 +217,7 @@ struct PurrOneEditor::Content : public juce::Component
             const auto pr = rc (m.panel).toFloat();
             g.setGradientFill (juce::ColourGradient (juce::Colour (0xff1e1f23), pr.getCentreX(), pr.getY(), col::panel, pr.getCentreX(), pr.getY() + 500.0f, true)); g.fillRect (pr);
         }
-        paintWood (g, rc (m.cheekL), true); paintWood (g, rc (m.cheekR), false);
+        catui::paintWalnut (g, rc (m.cheekL), true); catui::paintWalnut (g, rc (m.cheekR), false);
 
         if (logo != nullptr) logo->drawWithin (g, juce::Rectangle<float> ((float) m.brand.x, (float) m.brand.y, 38.0f, 38.0f), juce::RectanglePlacement::centred, 1.0f);
         g.setColour (col::ink); g.setFont (labelFont (34.0f, true, 0.12f)); g.drawText ("PurrOne", m.brand.x + 48, m.brand.y - 2, 160, 42, juce::Justification::centredLeft, false);
@@ -250,16 +251,6 @@ struct PurrOneEditor::Content : public juce::Component
         as.append (", Z and X shift the octave. Right-click a knob for MIDI learn", labelFont (14.0f, false, 0.03f), col::inkDim);
         }
         as.draw (g, juce::Rectangle<float> ((float) m.status.x, (float) m.status.y - 1.0f, 900.0f, 18.0f));
-    }
-
-    static void paintWood (juce::Graphics& g, juce::Rectangle<int> r, bool left)
-    {
-        const juce::Colour c[4] = { juce::Colour (0xff5B3A22), juce::Colour (0xff6E4729), juce::Colour (0xff4E3120), juce::Colour (0xff77502F) };
-        const int w[4] = { 3, 4, 2, 5 }; int x = r.getX(), i = left ? 0 : 1;
-        while (x < r.getRight()) { g.setColour (c[i & 3]); g.fillRect (x, r.getY(), juce::jmin (w[i & 3], r.getRight() - x), r.getHeight()); x += w[i & 3]; ++i; }
-        const float x0 = left ? (float) r.getRight() - 8.0f : (float) r.getX(), x1 = left ? (float) r.getRight() : (float) r.getX() + 8.0f;
-        g.setGradientFill (juce::ColourGradient (juce::Colours::black.withAlpha (left ? 0.0f : 0.6f), x0, 0.0f, juce::Colours::black.withAlpha (left ? 0.6f : 0.0f), x1, 0.0f, false));
-        g.fillRect (juce::Rectangle<float> (juce::jmin (x0, x1), (float) r.getY(), 8.0f, (float) r.getHeight()));
     }
 
     PurrOneEditor& owner; PurrOneProcessor& proc;
